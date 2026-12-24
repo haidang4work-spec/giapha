@@ -1,0 +1,156 @@
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+
+/* Vietnam UI (vui) is the design system: see DESIGN.md. Fonts come from
+   next/font in app/layout.tsx, whose variables sit on <html> so :root can
+   read them. */
+:root {
+  --vui-font-family-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;
+}
+
+/* Fix iOS auto-zoom when focusing on inputs */
+@media screen and (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+button,
+a,
+select {
+  cursor: pointer;
+}
+
+/* Printing a member profile: plain white A4 page, no chrome */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Keep photos and cards in one piece across page breaks */
+  img,
+  li,
+  section > div {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Modals are native <dialog>s opened with showModal() (hooks/useModalA11y.ts).
+   Each one is a full-viewport layer that paints its own scrim and panel. */
+@layer base {
+  dialog:modal {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    color: inherit;
+    /* Scroll gestures in the dialog do not reach the page behind it */
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: transparent;
+    /* A scroll container, so overscroll-behavior applies */
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Entrances. CSS instead of framer-motion for server-rendered content: it
+   shows without waiting for JavaScript. `backwards` leaves no transform
+   behind, and print and reduced motion get the final state at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Opacity only: a transform would move fixed children (dialogs, toolbars) */
+  .page-enter {
+    animation: page-enter 220ms ease-out backwards;
+  }
+  .enter {
+    animation: enter-up 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(min(var(--enter-order, 0), 12) * 40ms);
+  }
+  /* Family book: each person rises in while scrolling into view */
+  @supports (animation-timeline: view()) {
+    .book-entry > * {
+      animation: enter-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  html:has(.lineage-book) {
+    scroll-behavior: smooth;
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Family tree: a branch the user just expanded fades and slides in.
+   Opacity and translate only, so nothing around it re-lays out. */
+.tree-branch-enter {
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms ease-out;
+}
+@starting-style {
+  .tree-branch-enter {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tree-branch-enter {
+    translate: none;
+  }
+  @starting-style {
+    .tree-branch-enter {
+      translate: none;
+    }
+  }
+}

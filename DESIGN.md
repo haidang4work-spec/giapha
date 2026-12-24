@@ -1,0 +1,52 @@
+# GiaPha-OS design system
+
+GiaPha-OS uses [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`): tokens, CSS components and two themes from one set of tokens, **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer). `app/globals.css` loads it; `<html data-theme>` picks the theme (`THEME_INIT_SCRIPT` in `app/layout.tsx`, toggle in the dashboard header). Don't invent new tokens.
+
+## Colours
+
+Semantic Tailwind classes only. They switch with the theme; Tailwind palettes (`stone-*`, `amber-*`, `white`, `black`) and hex values do not.
+
+| Role                  | Classes                                                                                         | Use                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Surfaces              | `bg-canvas`, `bg-raised`, `bg-fill`, `hover:bg-fill`                                            | page; cards, inputs, menus; fills and hover inside a card             |
+| Text                  | `text-ink`, `text-ink-muted`                                                                    | body and headings; secondary text, placeholders, icons                |
+| Lines                 | `border-line`, `border-line-strong`                                                             | hairlines; control borders                                            |
+| Primary (đỏ son)      | `bg-primary`, `text-on-primary`, `hover:bg-primary-hover`, `bg-primary-soft`, `text-primary`    | main action, active item, links. One filled primary button per screen |
+| Accent (vàng)         | `text-accent`, `bg-accent-soft`                                                                 | warnings, precious things                                             |
+| Success, info, danger | `text-success`, `bg-success-soft`, `text-info`, `bg-info-soft`, `text-danger`, `bg-danger-soft` | done; information; errors and delete                                  |
+| Highlight (sen)       | `text-highlight`, `bg-highlight-soft`                                                           | occasions (death anniversaries, Tết); carries no state                |
+| Gender                | male `info`, female `highlight`                                                                 | avatars and badges, always next to a name or an icon                  |
+| Fixed                 | `text-snow`, `bg-scrim/60`                                                                      | text on photos; modal backdrops and photo overlays                    |
+| Focus                 | `ring-focus`                                                                                    | custom focus rings (the base CSS already draws `:focus-visible`)      |
+
+Fills inside a card (chips, grouped rows, read-only values, hover) use `bg-fill` (`hover:bg-ink/10` on a filled row). `bg-sunken` is for page-level areas only: inside a card it is a near-black hole on the dark theme. Sticky headers use opaque `bg-raised`. State is never colour alone: pair it with words or an icon. `gold` is ornament only (inlay rules), never text. In SVG drawn by code (d3) set colours with `.style('fill', 'var(--vui-color-…)')`: SVG attributes do not resolve `var()`.
+
+## Typography
+
+Be Vietnam Pro for UI text, Alegreya (`font-display`) for headings, both from `next/font`. Page titles: `font-display text-title font-semibold text-ink`. Body and controls are `text-sm` (14px); headings start at `text-base`. Body line height ≥ 1.5, headings ≥ 1.2; no `overflow: hidden` tight around a line of text (stacked marks such as Ặ, Ễ). Sentence case, no uppercase transforms, no letter spacing; `font-semibold` for headings, `font-medium` for emphasis, no `font-bold`.
+
+## Layout, shape and elevation
+
+Mobile first, content up to 1280px. Keep a heading closer to its text than to the next group. Radius: `rounded-md` (8px) for controls and chips, `rounded-lg` (16px) for blocks inside a card, `rounded-full` for avatars and dots. Cards, menus and dialogs take shape, border and shadow from `vui-card`, `vui-menu` and `vui-dialog`; don't rebuild them from utilities. No gradient washes, blurred colour blobs or glass effects; plain surfaces, generous space.
+
+## Components
+
+Vui CSS components (markup in `node_modules/@homielab/vui/dist/components/*.css`) and the React parts in `components/ui/`:
+
+- **Buttons:** `<button className='vui-btn' data-variant='primary|secondary|quiet|accent|danger'>`, plus `data-size='sm|lg'` and `data-icon` (square, icon only). A screen whose forms open in place (member detail: relationship forms) keeps its header actions secondary, so the open form's Save is the only primary. Links that look like buttons take the same attributes; `buttonProps()` in `components/ui/vui.ts` builds them. `danger` is for delete, behind a confirmation.
+- **Fields:** `vui-field` > `vui-label` + `vui-input` (also on `textarea`) + `vui-hint`; `vui-select-wrap` > `select.vui-select`; `input.vui-checkbox`. Errors: `data-invalid` on the field, `aria-invalid` and `aria-describedby` on the control.
+- **Messages:** `vui-alert` with `data-tone='info|success|accent|danger'` for messages that stay on the page; `vui-tag` with `data-tone` for short labels.
+- **Cards:** `vui-card` plus padding utilities. Tree nodes stay plain (`rounded-lg border bg-raised`): they are drawn by the hundred and exported.
+- **Tables:** `Table` (`components/ui/table.tsx`) with a `label` or `caption`; `th scope='row'` on the first cell, `data-align='end'`, `vui-table-muted`, `data-selected` on chosen rows.
+- **Choosing a view or filter:** `vui-toggle` buttons with `aria-pressed`, joined by `vui-join vui-toggle-group`; without the join when they must wrap. Related buttons (zoom) sit in a `vui-join`; a range input is `vui-slider`.
+- **Dialogs:** the panel inside the `<dialog>` is `vui-dialog` with `vui-dialog-title`, `vui-dialog-close` and `vui-dialog-actions`.
+- **Menus and pickers:** `vui-menu` with `vui-menu-item`; `data-highlighted` marks the option the arrow keys are on. Member search is `vui-command`.
+- **Waiting and empty:** `vui-spinner` (`data-size='sm'` in a button), `Skeleton` and `EmptyState` from `components/ui/`.
+- **Signature, one bold element per screen:** the seal (`components/ui/seal.tsx`) for the brand and generation numbers; the lotus (`components/ui/lotus.tsx`) large and bleeding off an edge on the landing page only, small in empty states; motifs (`components/ui/motif.tsx`) at most one per screen, `quiet` behind text.
+- **Theme toggle:** `components/ui/theme-toggle.tsx`. Check every screen in both themes.
+- **Popup menus:** A button that opens a menu (account, export) uses `hooks/usePopupMenu.ts`: a press outside or Esc closes it, Esc puts focus back on the button, and the button carries `aria-expanded` and `aria-controls` (no `aria-haspopup`: the panel is a Tab list, not an arrow-key menu). Dialogs are native `<dialog>` elements opened through `hooks/useModalA11y.ts` instead.
+- **Icon-only buttons:** Give the button `type='button'` and an `aria-label` with the same translated text as its `title`, and mark the icon `aria-hidden='true'`. Buttons whose text is hidden on small screens (`hidden sm:inline`) need the `aria-label` too. A button repeated per item (expand/collapse of a tree branch) names its item in the `aria-label` (`branchOf`: "Nhánh {name}") and carries the state in `aria-expanded`/`aria-pressed`, not in the label.
+- **Photos and icons next to a name:** an avatar beside the person's visible name gets `alt=''` so the name is read once. `MaleIcon`/`FemaleIcon` take `label` (`t('male')`/`t('female')`) when no text says the gender; without it they are `aria-hidden`.
+- **Animation:** Import `m` (never `motion`) from `framer-motion`. `components/MotionProvider.tsx` loads the animation features after the first render (`LazyMotion strict`, so `motion.*` throws); until then `m` elements show their `initial` state, so keep entrance animations short and never hide content that has no animation.
+- **Entrances:** server-rendered content uses the CSS classes `enter` (rise in; `--enter-order` staggers a group) and `page-enter` (dashboard `template.tsx`, opacity only) from `app/globals.css`, so it never waits for JavaScript; framer-motion is for things that open, close or move. Both respect reduced motion.
+- **Hover-only content:** Content shown on `group-hover` must also show for keyboard focus and touch screens: add `group-focus-within:` and `[@media(hover:none)]:` variants (see `components/galleryCardReveal.ts`).
