@@ -1,20 +1,16 @@
 import {
   ArrowRight,
-  ArrowUpCircle,
   BarChart2,
   BookOpen,
   Cake,
   CalendarDays,
-  Database,
   Flower2,
   GitMerge,
   Image as ImageIcon,
   Info,
-  ListOrdered,
   Network,
   ScrollText,
   Star,
-  Users,
   type LucideIcon
 } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -32,7 +28,7 @@ import {
 } from '@/utils/eventHelpers'
 import { EVENT_PERSON_COLUMNS, EVENT_PERSON_FILTER } from '@/utils/eventPersons'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { getSupabase } from '@/utils/supabase/queries'
 
 /* ── Event type helpers ───────────────────────────────────────────── */
 const eventTypeConfig = {
@@ -60,9 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DashboardLaunchpad() {
-  const [{ t }, isAdmin, supabase] = await Promise.all([
+  const [{ t }, supabase] = await Promise.all([
     getServerTranslations(),
-    getIsAdmin(),
     getSupabase()
   ])
 
@@ -136,33 +131,6 @@ export default async function DashboardLaunchpad() {
       description: t('aboutDescriptionShort'),
       icon: Info,
       href: '/about'
-    }
-  ]
-
-  const adminFeatures: Feature[] = [
-    {
-      title: t('manageUsers'),
-      description: t('manageUsersDescription'),
-      icon: Users,
-      href: '/dashboard/users'
-    },
-    {
-      title: t('lineageOrder'),
-      description: t('lineageDescription'),
-      icon: ListOrdered,
-      href: '/dashboard/lineage'
-    },
-    {
-      title: t('backupRestore'),
-      description: t('backupDescriptionShort'),
-      icon: Database,
-      href: '/dashboard/data'
-    },
-    {
-      title: t('upgrade'),
-      description: t('upgradeDescriptionShort'),
-      icon: ArrowUpCircle,
-      href: '/dashboard/upgrade'
     }
   ]
 
@@ -275,31 +243,10 @@ export default async function DashboardLaunchpad() {
       </section>
 
       {/* ── Feature Grid ──────────────────────────────────── */}
-      <div className='space-y-10'>
-        <section>
-          <div className={FEATURE_GRID}>
-            {publicFeatures.map((feat, i) => (
-              <FeatureCard key={feat.href} feature={feat} order={i + 1} />
-            ))}
-          </div>
-        </section>
-
-        {isAdmin && (
-          <section>
-            <h3 className='mb-4 font-display text-heading font-semibold text-ink'>
-              {t('adminSection')}
-            </h3>
-            <div className={FEATURE_GRID}>
-              {adminFeatures.map((feat, i) => (
-                <FeatureCard
-                  key={feat.href}
-                  feature={feat}
-                  order={publicFeatures.length + i + 1}
-                />
-              ))}
-            </div>
-          </section>
-        )}
+      <div className={FEATURE_GRID}>
+        {publicFeatures.map((feat, i) => (
+          <FeatureCard key={feat.href} feature={feat} order={i + 1} />
+        ))}
       </div>
     </main>
   )
