@@ -57,6 +57,11 @@ export default function Footer({
             Vietnam UI
           </a>
         </p>
+        <p>
+          <a className='vui-link' href='/privacy'>
+            Quyền riêng tư
+          </a>
+        </p>
       </div>
     </footer>
   )
