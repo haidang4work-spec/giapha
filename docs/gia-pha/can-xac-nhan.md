@@ -7,6 +7,7 @@ Dữ liệu được chép từ ảnh "GIA PHA HO DAO.jpg" (ảnh chụp nghiên
 - (12-9) và (21-2) là ngày giỗ âm lịch của Cụ Thủy Tổ và phu nhân.
 - Tên phu nhân Cụ Thủy Tổ: Đào Huy Tín.
 - "Trần T. Tít" (đời 7): giữ đúng họ Trần.
+- Đời 9: "Đào P. Lâm" (cạnh "Đào P. Đăng") đổi thành Đào Thanh Nam, "Đào P. Đăng" đổi thành Đào Hải Đăng.
 - Giữ chữ viết tắt P. / X. / V. / Đ.
 - Phả đồ toàn bộ là nam. Riêng "Đào Thị Nghĩa" (Tổ Cô) và các phu nhân, cụ bà vẫn ghi là nữ.
 

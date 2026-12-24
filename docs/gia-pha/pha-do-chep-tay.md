@@ -514,8 +514,8 @@ Số đầu dòng là đời. Mỗi người thụt vào dưới cha.
               - 8. Đào X. Phòng
                 - 9. Đào P. Sơn
               - 8. Đào X. Hội
-                - 9. Đào P. Lâm
-                - 9. Đào P. Đăng
+                - 9. Đào Thanh Nam
+                - 9. Đào Hải Đăng
             - 7. Đào P. San
               - 8. Đào X. Sơn
                 - 9. Đào X. Ngọc
