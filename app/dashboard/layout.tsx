@@ -29,7 +29,7 @@ export default async function DashboardLayout({
   if (!profile?.is_active) {
     return (
       <div className='relative isolate flex min-h-screen flex-col bg-canvas font-sans text-ink'>
-        <PageMotif />
+        <PageMotif lotus />
         <header className='sticky top-0 z-30 border-b border-line bg-raised'>
           <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
             <div className='flex items-center gap-4'>
@@ -86,7 +86,7 @@ export default async function DashboardLayout({
   return (
     <UserProvider user={user} profile={profile}>
       <div className='relative isolate flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
-        <PageMotif />
+        <PageMotif lotus />
         <DashboardHeader />
         {children}
         <Footer

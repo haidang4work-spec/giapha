@@ -183,7 +183,7 @@ export default function LoginPage() {
 
   return (
     <div className='relative isolate flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
-      <PageMotif />
+      <PageMotif lotus />
       <header className='relative z-20 flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'
