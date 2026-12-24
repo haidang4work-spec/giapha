@@ -15,13 +15,9 @@ export default function Footer({
 
   return (
     <footer
-      className={`py-8 text-center text-sm text-ink-muted ${className} print:hidden`}>
-      <div className='mx-auto max-w-7xl px-4'>
-        {showDisclaimer && (
-          <p className='mb-4 inline-block rounded-md bg-fill px-3 py-1 text-sm text-ink-muted'>
-            {t('footerDisclaimer')}
-          </p>
-        )}
+      className={`py-3 text-center text-sm text-ink-muted ${className} print:hidden`}>
+      <div className='mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4'>
+        {showDisclaimer && <p>{t('footerDisclaimer')}</p>}
         <p className='flex items-center justify-center gap-2'>
           <a
             href='https://github.com/homielab/giapha-os'
@@ -51,7 +47,7 @@ export default function Footer({
             HomieLab
           </a>
         </p>
-        <p className='mt-2'>
+        <p>
           {t('footerUiKit')}{' '}
           <a
             href='https://vui.homielab.com'

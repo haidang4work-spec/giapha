@@ -19,6 +19,7 @@ import {
 import SsoButtons from '@/components/auth/SsoButtons'
 import Footer from '@/components/Footer'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import PageMotif from '@/components/PageMotif'
 import { Seal } from '@/components/ui/seal'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { buttonProps } from '@/components/ui/vui'
@@ -181,7 +182,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
+    <div className='relative isolate flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
+      <PageMotif />
       <header className='relative z-20 flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'

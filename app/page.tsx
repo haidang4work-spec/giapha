@@ -2,6 +2,7 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import LandingHero from '@/components/LandingHero'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import PageMotif from '@/components/PageMotif'
 import { Lotus } from '@/components/ui/lotus'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { getServerTranslations } from '@/lib/i18n/server'
@@ -22,7 +23,8 @@ export async function generateMetadata() {
 export default async function HomePage() {
   const { t, locale } = await getServerTranslations()
   return (
-    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
+    <div className='relative isolate flex min-h-screen flex-col overflow-hidden bg-canvas'>
+      <PageMotif />
       <JsonLd
         data={websiteJsonLd({ description: t('landingDescription'), locale })}
       />
