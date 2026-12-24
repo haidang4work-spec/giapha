@@ -13,15 +13,15 @@
    "death_month": null,
    "death_day": null,
    "death_lunar_year": null,
-   "death_lunar_month": null,
-   "death_lunar_day": null,
+   "death_lunar_month": 9,
+   "death_lunar_day": 12,
    "is_deceased": true,
    "is_in_law": false,
    "birth_order": null,
    "generation": 1,
    "other_names": null,
    "avatar_url": null,
-   "note": "Cụ Thủy Tổ. Trên phả đồ ghi (12-9).",
+   "note": "Cụ Thủy Tổ. Giỗ ngày 12 tháng 9 âm lịch.",
    "burial_place": null
   },
   {
@@ -2667,7 +2667,7 @@
   {
    "id": "7db36b4e-687f-5208-8753-de65362e656e",
    "full_name": "Đào T. Tèo",
-   "gender": "female",
+   "gender": "male",
    "birth_year": null,
    "birth_month": null,
    "birth_day": null,
@@ -2755,7 +2755,7 @@
   {
    "id": "1962657b-14ed-5bfb-b83f-c47abe467f45",
    "full_name": "Trần T. Tít",
-   "gender": "female",
+   "gender": "male",
    "birth_year": null,
    "birth_month": null,
    "birth_day": null,
@@ -4691,7 +4691,7 @@
   {
    "id": "84ab24ca-0972-50ea-a0aa-b0f93a40917c",
    "full_name": "Đào T. Ngoan",
-   "gender": "female",
+   "gender": "male",
    "birth_year": null,
    "birth_month": null,
    "birth_day": null,
@@ -5417,7 +5417,7 @@
   {
    "id": "1ba2c537-459f-5faa-9f11-19b7616acd00",
    "full_name": "Đào T. Thanh",
-   "gender": "female",
+   "gender": "male",
    "birth_year": null,
    "birth_month": null,
    "birth_day": null,
@@ -14577,15 +14577,15 @@
    "death_month": null,
    "death_day": null,
    "death_lunar_year": null,
-   "death_lunar_month": null,
-   "death_lunar_day": null,
+   "death_lunar_month": 2,
+   "death_lunar_day": 21,
    "is_deceased": true,
    "is_in_law": true,
    "birth_order": null,
    "generation": 1,
    "other_names": null,
    "avatar_url": null,
-   "note": "Phu nhân của Cụ Thủy Tổ. Tên và (21-2) chép đúng như phả đồ.",
+   "note": "Phu nhân của Cụ Thủy Tổ. Giỗ ngày 21 tháng 2 âm lịch.",
    "burial_place": null
   },
   {
