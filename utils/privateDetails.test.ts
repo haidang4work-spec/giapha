@@ -30,4 +30,15 @@ describe('fetchPrivateDetails', () => {
       message: 'network down'
     })
   })
+
+  // The edit form merges these over the person and saves only while
+  // `updated_at` still matches the person's row, so the details must not
+  // bring their own timestamps.
+  test('does not read the row\u2019s timestamps', async () => {
+    const { client, calls } = fakeSupabase(() => ({ data: null }))
+    await fetchPrivateDetails(client, 'p1')
+    expect(calls[0].columns).toBe(
+      'person_id, phone_number, occupation, current_residence'
+    )
+  })
 })

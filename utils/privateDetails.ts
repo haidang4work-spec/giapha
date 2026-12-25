@@ -11,7 +11,8 @@ export async function fetchPrivateDetails(
 ): Promise<Record<string, unknown> | null> {
   const { data, error } = await supabase
     .from('person_details_private')
-    .select('*')
+    // Not '*': the row's own updated_at would replace the person's when merged.
+    .select('person_id, phone_number, occupation, current_residence')
     .eq('person_id', personId)
     .maybeSingle()
   if (error) throw error
